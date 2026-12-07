@@ -33,21 +33,25 @@
 			aria-label={accessibleIdentity}
 		>
 			{countLabel} · {#if result.input.pos === 'verb'}noun–particle–<strong
-					class="font-semibold text-gray-800 dark:text-gray-100">“{result.input.term}”</strong
-				>{:else}<strong class="font-semibold text-gray-800 dark:text-gray-100"
-					>“{result.input.term}”</strong
-				>–particle–verb{/if}
+					class="font-semibold text-gray-800 dark:text-gray-100"
+				>
+					“{result.input.term}”
+				</strong>{:else}<strong class="font-semibold text-gray-800 dark:text-gray-100">
+					“{result.input.term}”
+				</strong>–particle–verb{/if}
 		</p>
 		{#if draftDiffers}
 			<span
 				class="shrink-0 rounded border border-gray-400 bg-gray-100 px-1.5 py-0.5 font-medium text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-				>Not applied</span
 			>
+				Not applied
+			</span>
 		{:else if stale}
 			<span
 				class="shrink-0 rounded border border-gray-400 bg-gray-100 px-1.5 py-0.5 font-medium text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-				>Previous result</span
 			>
+				Previous result
+			</span>
 		{/if}
 	</div>
 {/if}

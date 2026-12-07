@@ -175,9 +175,9 @@
 						class={`flex h-6 shrink-0 items-center gap-1 rounded-sm px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-0 ${activeParticle === group.particle ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'}`}
 					>
 						<span class="font-semibold">{group.particle}</span>
-						<span class="hidden text-xs tabular-nums opacity-80 sm:inline"
-							>{group.totalMatchingCollocations}</span
-						>
+						<span class="hidden text-xs tabular-nums opacity-80 sm:inline">
+							{group.totalMatchingCollocations}
+						</span>
 					</button>
 				{/each}
 			</nav>
@@ -210,18 +210,20 @@
 	<div class="w-full space-y-2 p-4">
 		<p>
 			Corpus sentences are extracted and normalized from the
-			<a class="underline" href="https://www.anlp.jp/resource/journal_latex/"
-				>Journal of Natural Language Processing</a
-			>
+			<a class="underline" href="https://www.anlp.jp/resource/journal_latex/">
+				Journal of Natural Language Processing
+			</a>
 			(<a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and
 			<a class="underline" href="https://ja.wikipedia.org/">Japanese Wikipedia</a>
-			(<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
-			>), and TED Talks via the
+			(<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">
+				CC BY-SA 4.0
+			</a>), and TED Talks via the
 			<a
 				class="underline"
 				href="https://huggingface.co/datasets/IWSLT/iwslt2017/tree/c18a4f81a47ae6fa079fe9d32db288ddde38451d/data/2017-01-trnted/texts/ja/en"
-				>IWSLT 2017 Japanese–English dataset</a
-			>.
+			>
+				IWSLT 2017 Japanese–English dataset
+			</a>.
 		</p>
 		<p>
 			For attribution details, corrections, or takedown requests, see the corpus notices or

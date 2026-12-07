@@ -51,9 +51,9 @@
 		>
 			<path d="M2 1.5 8 5 2 8.5Z" />
 		</svg>
-		<span class="min-w-0 truncate" title={pos === 'noun' ? item.verb : item.noun}
-			>{pos === 'noun' ? item.verb : item.noun}</span
-		>
+		<span class="min-w-0 truncate" title={pos === 'noun' ? item.verb : item.noun}>
+			{pos === 'noun' ? item.verb : item.noun}
+		</span>
 		<svg
 			viewBox="0 0 100 16"
 			preserveAspectRatio="none"
@@ -72,11 +72,11 @@
 					data-testid="bar-segment"
 					data-corpus-id={segment.corpusId}
 				>
-					<title
-						>{corpusLabels[segment.corpusId]}: {segment.rawFrequency.toLocaleString()} occurrences ·
+					<title>
+						{corpusLabels[segment.corpusId]}: {segment.rawFrequency.toLocaleString()} occurrences ·
 						{segment.frequencyPerMillion.toLocaleString(undefined, { maximumFractionDigits: 1 })} per
-						million</title
-					>
+						million
+					</title>
 				</rect>
 			{/each}
 		</svg>
@@ -84,11 +84,12 @@
 			class="text-right text-xs tabular-nums text-gray-600 dark:text-gray-400"
 			title={`${item.meanFrequencyPerMillion.toLocaleString()} mean frequency per million`}
 			data-testid="item-frequency"
-			>{item.meanFrequencyPerMillion.toLocaleString(undefined, {
+		>
+			{item.meanFrequencyPerMillion.toLocaleString(undefined, {
 				notation: 'compact',
 				maximumSignificantDigits: 3
-			})}</span
-		>
+			})}
+		</span>
 	</summary>
 	<SentenceExamples
 		{client}

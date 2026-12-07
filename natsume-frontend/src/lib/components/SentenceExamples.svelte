@@ -94,17 +94,19 @@
 						data-corpus-id={example.corpusId}
 					>
 						{#each sentenceSegments( example.text, [{ ...example.nounSpan, type: 'noun' }, { ...example.particleSpan, type: 'particle' }, { ...example.verbSpan, type: 'verb' }] ) as segment, index (index)}
-							{#if segment.className}<span class={segment.className}>{segment.text}</span
-								>{:else}{segment.text}{/if}
+							{#if segment.className}<span class={segment.className}>
+									{segment.text}
+								</span>{:else}{segment.text}{/if}
 						{/each}
 						<span
 							class={`block truncate text-xs font-medium ${corpusStyle.titleClass}`}
 							title={`${corpusLabels[example.corpusId] ?? example.corpusId} · ${example.sourceTitle}`}
 							data-testid="example-source"
-							>{selectedCorpusIds.length > 1
-								? `${corpusLabels[example.corpusId] ?? example.corpusId} · `
-								: ''}{example.sourceTitle}:</span
 						>
+							{selectedCorpusIds.length > 1
+								? `${corpusLabels[example.corpusId] ?? example.corpusId} · `
+								: ''}{example.sourceTitle}:
+						</span>
 					</li>
 				{/each}
 			</ul>
@@ -125,8 +127,10 @@
 				<button
 					type="button"
 					class="font-medium underline"
-					onclick={() => load(examples.length ? 20 : 5)}>Try again</button
+					onclick={() => load(examples.length ? 20 : 5)}
 				>
+					Try again
+				</button>
 			</div>
 		{:else if status === 'identity-error'}
 			<p class="mt-1 bg-amber-50 px-2 py-1 text-amber-800 dark:bg-amber-950 dark:text-amber-200">
