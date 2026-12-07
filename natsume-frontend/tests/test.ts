@@ -44,7 +44,7 @@ test('searches, filters, rescales, and safely expands examples', async ({ page }
 	const pageErrors: string[] = [];
 	page.on('pageerror', (error) => pageErrors.push(error.message));
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 
 	const search = page.getByRole('combobox', { name: 'Search term' });
 	await search.fill('情報');
@@ -196,7 +196,7 @@ test('loads more examples without hiding the accepted page', async ({ page }) =>
 	});
 
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	await page.getByRole('combobox', { name: 'Search term' }).fill('情報');
 	await page.getByRole('button', { name: 'Update' }).click();
 	const disclosure = page.locator('details').filter({ hasText: '集める' }).first();
@@ -233,7 +233,7 @@ test('rejects a later example page from a different artifact', async ({ page }) 
 	});
 
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	await page.getByRole('combobox', { name: 'Search term' }).fill('情報');
 	await page.getByRole('button', { name: 'Update' }).click();
 	const disclosure = page.locator('details').filter({ hasText: '集める' }).first();
@@ -267,7 +267,7 @@ test('keeps accepted examples visible when a later page fails', async ({ page })
 	});
 
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	await page.getByRole('combobox', { name: 'Search term' }).fill('情報');
 	await page.getByRole('button', { name: 'Update' }).click();
 	const disclosure = page.locator('details').filter({ hasText: '集める' }).first();
@@ -346,7 +346,7 @@ test('loads more collocations in only the selected particle column', async ({ pa
 	});
 
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	const search = page.getByRole('combobox', { name: 'Search term' });
 	await search.fill('情報');
 	await Promise.all([
@@ -390,7 +390,7 @@ test('loads more collocations in only the selected particle column', async ({ pa
 
 test('distinguishes expandable rows in light and dark mode', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	await page.getByRole('combobox', { name: 'Search term' }).fill('情報');
 	await page.getByRole('button', { name: 'Update' }).click();
 	const column = page.getByTestId('particle-column').filter({
@@ -571,7 +571,7 @@ test('renders a compact and unambiguous search mode control', async ({ page }) =
 
 test('supports both query directions and theme control', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('button', { name: 'Go' })).toBeEnabled();
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	const brand = page.getByTestId('brand');
 	const controls = page.getByTestId('header-controls');
 	await expect(brand.getByRole('img', { name: 'Natsume Simple' })).toHaveAttribute(
@@ -629,6 +629,7 @@ test('keeps displayed results tied to the submitted search while controls are ed
 	page
 }) => {
 	await page.goto('/');
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	const search = page.getByRole('combobox', { name: 'Search term' });
 	await search.fill('情報');
 	await page.getByRole('button', { name: 'Update' }).click();
@@ -649,6 +650,7 @@ test('keeps displayed results tied to the submitted search while controls are ed
 
 test('renders the accepted search as an explicit grammatical pattern', async ({ page }) => {
 	await page.goto('/');
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	const search = page.getByRole('combobox', { name: 'Search term' });
 	const searchBy = page.getByRole('group', { name: 'Search by' });
 
@@ -777,6 +779,7 @@ test('keeps autocomplete dismissed when submission invalidates a pending lookup'
 	});
 
 	await page.goto('/');
+	await expect(page.getByText(/matches · “時間”–particle–verb/)).toBeVisible();
 	const search = page.getByRole('combobox', { name: 'Search term' });
 	await search.fill('情');
 	await lookupStarted;
