@@ -18,7 +18,7 @@ def test_uv_selects_only_python_314() -> None:
 def test_backend_extra_owns_every_direct_server_dependency() -> None:
     configuration = project_configuration()
 
-    assert configuration["project"]["dependencies"] == ["duckdb>=1.5.5,<2"]
+    assert configuration["project"]["dependencies"] == ["duckdb>=2.0.1,<3"]
     assert configuration["project"]["optional-dependencies"]["backend"] == [
         "anyio>=4.14.2,<5",
         "fastapi>=0.141.1,<1",
@@ -103,7 +103,6 @@ def test_python_314_compatibility_exceptions_are_narrow() -> None:
     assert uv["override-dependencies"] == ["transformers==4.57.6"]
     assert uv["extra-build-variables"] == {
         "spacy-alignments": {"PYO3_USE_ABI3_FORWARD_COMPATIBILITY": "1"},
-        "sudachipy": {"PYO3_USE_ABI3_FORWARD_COMPATIBILITY": "1"},
     }
 
 
@@ -121,13 +120,18 @@ def test_nix_consumers_use_python_314() -> None:
     assert "pkgs.python312" not in flake
 
 
-def test_nix_builds_sudachipy_with_its_legacy_python_314_requirements() -> None:
-    flake = (ROOT / "flake.nix").read_text(encoding="utf-8")
+def test_sudachipy_has_python_314_wheels_for_supported_nix_hosts() -> None:
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    sudachipy = next(entry for entry in lock["package"] if entry["name"] == "sudachipy")
+    wheels = [
+        wheel["url"] for wheel in sudachipy["wheels"] if "-cp314-cp314-" in wheel["url"]
+    ]
 
-    assert '"sudachipy"' in flake
-    assert "setuptools-rust = [ ];" in flake
-    assert "pkgs.cargo" in flake
-    assert "pkgs.rustc" in flake
-    assert "pkgs.rustPlatform.cargoSetupHook" in flake
-    assert "pkgs.rustPlatform.importCargoLock" in flake
-    assert 'PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1";' in flake
+    for platform in (
+        "manylinux2014_x86_64",
+        "manylinux2014_aarch64",
+        "macosx_11_0_arm64",
+    ):
+        assert any(platform in wheel for wheel in wheels)
+
+    assert "sudachipyCargoLock" not in (ROOT / "flake.nix").read_text(encoding="utf-8")
