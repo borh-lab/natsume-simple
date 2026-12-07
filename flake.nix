@@ -142,7 +142,7 @@
               pname = "natsume-frontend";
               version = "0.3.0";
               src = ./natsume-frontend;
-              npmDepsHash = "sha256-EzpXV1g9dpjpwSBoqKMZPWB4LUg5/HDuf2uurWMrE1s=";
+              npmDepsHash = "sha256-gceM9tntHqK81wDyW16TR9dGykAZgilJjXAXnhJrlcw=";
               npmBuildScript = "build";
               VITE_BASE_PATH = basePath;
               installPhase = ''
@@ -217,7 +217,7 @@
             pname = "natsume-frontend-check";
             version = "0.3.0";
             src = ./natsume-frontend;
-            npmDepsHash = "sha256-EzpXV1g9dpjpwSBoqKMZPWB4LUg5/HDuf2uurWMrE1s=";
+            npmDepsHash = "sha256-gceM9tntHqK81wDyW16TR9dGykAZgilJjXAXnhJrlcw=";
             dontNpmBuild = true;
             doCheck = true;
             checkPhase = ''
@@ -255,7 +255,7 @@
             pname = "natsume-playwright-check";
             version = "0.3.0";
             src = ./natsume-frontend;
-            npmDepsHash = "sha256-EzpXV1g9dpjpwSBoqKMZPWB4LUg5/HDuf2uurWMrE1s=";
+            npmDepsHash = "sha256-gceM9tntHqK81wDyW16TR9dGykAZgilJjXAXnhJrlcw=";
             dontNpmBuild = true;
             doCheck = true;
             nativeBuildInputs = [ testPython ];
